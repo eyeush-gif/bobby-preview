@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Flip to "Allow: /" at launch, once Bobby's original files replace the Instagram re-encodes.
