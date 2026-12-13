@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "Bobby — Abhinav Shripati · Shoots & edits",
   description:
-    "Reels shot and cut by Abhinav 'Bobby' Shripati for bars, kitchens, runners, athletes and labels in and around Navi Mumbai.",
+    "Reels shot and cut by Abhinav 'Bobby' Shripati for bars, kitchens, runners, athletes and labels. No copies, just myself.",
   openGraph: {
     title: "Bobby — Abhinav Shripati",
     description: "Shoots & edits. No copies, just myself.",
@@ -16,14 +16,14 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image" },
-  robots: { index: false, follow: false }, // previews: keep out of search until launch
+  robots: { index: false, follow: false }, // flip to index at launch (when original files are in)
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0b0b0a",
+  themeColor: "#070708",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -14,11 +14,13 @@ export default function Theater({
   items,
   start,
   onClose,
+  onChange,
   className = "",
 }: {
   items: Project[];
   start: number;
   onClose: () => void;
+  onChange?: (i: number) => void; // e.g. keep the share link in step
   className?: string;
 }) {
   const [i, setI] = useState(start);
@@ -29,7 +31,13 @@ export default function Theater({
   const vid = useRef<HTMLVideoElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const touchY = useRef<number | null>(null);
+  const dialog = useRef<HTMLDivElement>(null);
   const p = items[i];
+
+  useEffect(() => {
+    onChange?.(i);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [i]);
 
   const go = useCallback(
     (d: 1 | -1) => {
@@ -40,12 +48,26 @@ export default function Theater({
     [items.length]
   );
 
-  // lock page scroll + keyboard
+  // lock page scroll + keyboard; trap Tab inside; give focus back on close
   useEffect(() => {
     const prev = document.body.style.overflow;
+    const opener = document.activeElement as HTMLElement | null;
     document.body.style.overflow = "hidden";
     closeBtn.current?.focus();
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Tab" && dialog.current) {
+        const f = [...dialog.current.querySelectorAll<HTMLElement>("button, a[href], [tabindex='0']")];
+        if (f.length) {
+          const first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowDown" || e.key === "ArrowRight") go(1);
       if (e.key === "ArrowUp" || e.key === "ArrowLeft") go(-1);
@@ -58,6 +80,7 @@ export default function Theater({
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
+      opener?.focus?.({ preventScroll: true });
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [go, onClose]);
@@ -100,6 +123,7 @@ export default function Theater({
 
   return (
     <div
+      ref={dialog}
       className={`theater ${className}`}
       role="dialog"
       aria-modal="true"

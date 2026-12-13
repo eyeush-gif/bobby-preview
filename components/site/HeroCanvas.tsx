@@ -188,28 +188,28 @@ export default function HeroCanvas({ items, onOpen }: { items: Project[]; onOpen
   }, []);
 
   return (
-    <div ref={host} className="d4-canvas">
+    <div ref={host} className="bb-canvas">
       {items.map((p, i) => (
         <button
           key={p.id}
           ref={(b) => {
             tiles.current[i] = b;
           }}
-          className="d4-tile"
+          className="bb-tile"
           style={{ ["--d" as string]: LAYOUT[i].d, ["--i" as string]: i }}
           onClick={() => onOpen(i)}
           aria-label={`Play ${p.title}`}
           tabIndex={-1}
         >
           <video data-src={p.loop} poster={p.poster} muted loop playsInline preload="none" draggable={false} />
-          <span className="d4-tile-cap">
+          <span className="bb-tile-cap">
             {p.index} {p.title}
           </span>
         </button>
       ))}
-      <span className="d4-hint" aria-hidden="true">
-        <span className="d4-hint-desk">Drag to explore</span>
-        <span className="d4-hint-touch">Swipe sideways to explore</span>
+      <span className="bb-hint" aria-hidden="true">
+        <span className="bb-hint-desk">Drag to explore</span>
+        <span className="bb-hint-touch">Swipe sideways to explore</span>
       </span>
     </div>
   );
