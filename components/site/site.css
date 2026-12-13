@@ -37,15 +37,17 @@
   backdrop-filter: blur(10px);
 }
 .bb-mark {
-  font-family: var(--f-display);
-  font-weight: 900;
-  font-stretch: 62%;
-  font-size: 28px;
-  letter-spacing: 0.02em;
+  color: var(--fg);
   text-decoration: none;
   min-height: 48px;
   display: flex;
   align-items: center;
+}
+/* approved BOBBY FILMS logo: paper on black; 50px tall = ~97px wide (guide minimum 96px) */
+.bb-logo {
+  display: block;
+  height: 50px;
+  width: auto;
 }
 .bb-rec {
   justify-self: center;

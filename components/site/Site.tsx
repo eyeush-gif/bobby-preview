@@ -2,6 +2,7 @@
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { projects, bobby, fmtDur, BASE } from "@/lib/projects";
+import Logo from "./Logo";
 import Theater from "@/components/Theater";
 import PreviewSwitcher from "@/components/PreviewSwitcher";
 import { canAutoplay, useReveal } from "@/components/useInViewVideo";
@@ -144,7 +145,7 @@ export default function Site({ preview = false }: { preview?: boolean }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <header className="bb-bar">
-        <a href="#top" className="bb-mark" aria-label="Bobby, back to top">BOBBY</a>
+        <a href="#top" className="bb-mark" aria-label="bobby films., back to top"><Logo className="bb-logo" title="bobby films." /></a>
         <span className="bb-rec" aria-hidden="true">
           <i /> REC {tc}
         </span>
