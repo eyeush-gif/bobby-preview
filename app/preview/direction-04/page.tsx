@@ -5,6 +5,7 @@ import { projects, bobby, fmtDur } from "@/lib/projects";
 import Theater from "@/components/Theater";
 import PreviewSwitcher from "@/components/PreviewSwitcher";
 import { canAutoplay, useReveal } from "@/components/useInViewVideo";
+import HeroCanvas from "./HeroCanvas";
 import "./d4.css";
 
 const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--f-display" });
@@ -57,6 +58,11 @@ export default function Direction04() {
   const hero = useRef<HTMLElement>(null);
   const vids = useRef<(HTMLVideoElement | null)[]>([]);
   const tc = useTimecode();
+  // new infinite canvas hero by default; ?hero=scatter shows the previous version
+  const [heroMode, setHeroMode] = useState<"canvas" | "scatter">("canvas");
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("hero") === "scatter") setHeroMode("scatter");
+  }, []);
   useReveal(root);
 
   const cats = useMemo(() => {
@@ -99,7 +105,7 @@ export default function Direction04() {
   // scatter: parallax + play only while the hero is on screen
   useEffect(() => {
     const h = hero.current;
-    if (!h || !canAutoplay()) return;
+    if (!h || !canAutoplay() || heroMode !== "scatter") return;
     const floats = h.querySelectorAll<HTMLElement>(".d4-float");
     const fv = h.querySelectorAll<HTMLVideoElement>("video");
     let raf = 0;
@@ -124,7 +130,7 @@ export default function Direction04() {
       io.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [heroMode]);
 
   return (
     <main ref={root} className={`d4 ${display.variable} ${mono.variable}`}>
@@ -136,8 +142,11 @@ export default function Direction04() {
         <a href="#contact" className="d4-cta">Book</a>
       </header>
 
-      {/* HERO: 03 scatter + 01 wordmark */}
-      <section id="top" ref={hero} className="d4-hero">
+      {/* HERO: infinite draggable film canvas (motion from generaladmission.house) + 01 wordmark */}
+      <section id="top" ref={hero} className={`d4-hero ${heroMode === "canvas" ? "is-canvas" : ""}`}>
+        {heroMode === "canvas" ? (
+          <HeroCanvas items={projects} onOpen={setOpen} />
+        ) : (
         <div className="d4-scatter" aria-hidden="true">
           {projects.map((p, i) => {
             const s = SCATTER[i];
@@ -153,6 +162,7 @@ export default function Direction04() {
             );
           })}
         </div>
+        )}
         <div className="d4-hero-copy">
           <p className="d4-hero-k">Abhinav Shripati, aka</p>
           <h1 className="d4-word">BOBBY</h1>
