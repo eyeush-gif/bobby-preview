@@ -6,6 +6,7 @@ const dirs = [
   { href: "/preview/direction-01", n: "01", name: "Index" },
   { href: "/preview/direction-02", n: "02", name: "Gallery" },
   { href: "/preview/direction-03", n: "03", name: "Night Shift" },
+  { href: "/preview/direction-04", n: "04", name: "Index × Night Shift" },
 ];
 
 /** Floating pill to hop between the three preview directions. Preview-only UI. */

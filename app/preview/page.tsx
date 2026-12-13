@@ -4,6 +4,16 @@ import "./index.css";
 
 const dirs = [
   {
+    n: "04",
+    href: "/preview/direction-04",
+    name: "Index × Night Shift",
+    from: "Merge of 01 + 03, as requested",
+    idea: "NEW. 03's drifting films, neon and REC timecode behind 01's giant BOBBY; 01's index list, now with 03's filter chips, where the row at mid-screen turns neon and its film plays behind.",
+    type: "Archivo (condensed width axis) + IBM Plex Mono",
+    colour: ["#070708", "#ffa31a", "#ff3d8b"],
+    poster: projects[2].poster,
+  },
+  {
     n: "01",
     href: "/preview/direction-01",
     name: "Index",
@@ -40,7 +50,7 @@ export default function PreviewIndex() {
     <main className="pi">
       <header className="pi-head">
         <p>Bobby · portfolio previews · 13 Dec 2026</p>
-        <h1>Three directions. Pick one, mix them, or send notes.</h1>
+        <h1>01 + 03, merged: Direction 04 is first below.</h1>
         <p className="pi-note">
           Open on your phone first. Every preview uses the same 8 real films, plays muted 6&nbsp;s loops inline and the
           full film with sound when you tap. Nothing here is approved until you say <b>APPROVED</b>.
