@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+AGENTS.md
+# raw downloads and working files stay local
+research/ig-downloads
+research/sheets
